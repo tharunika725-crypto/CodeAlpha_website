@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </div>
+
+    <h1>🛒 My Shop</h1>
+
+    <h2>Our Products</h2>
+
+    <div id="product-list"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+<h2>🛍️ Products</h2>
+<div id="productList"></div>
+
+
+<div class="product">
+    <h2>Sports Shoe</h2>
+    <img src="shoe.png" width="250">
+    <p>Price: ₹678</p>
+    <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="product">
+    <h2>Smart watch</h2>
+    <img src="watch.png" width="250">
+    <p>Price: ₹600</p>
+    <button onclick="addToCart()">Add to Cart</button>
+    
+</div>
+<div class="product">
+    <h2>bag</h2>
+    <img src="bag.png" width="250">
+    <p>Price: ₹2500</p>
+    <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<script>
+fetch("http://127.0.0.1:5000/products")
+.then(res => res.json())
+.then(data => {
+
+    let html = "";
+
+    data.products.forEach(p => {
+        html += `
+            <div>
+                <img src="images/${p.image}" width="150">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("productList").innerHTML = html;
+});
+</script>
